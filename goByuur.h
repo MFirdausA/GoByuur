@@ -90,18 +90,21 @@ void createListEmployees(ListEmployee &L); //
 bool isEmptyCustomers(ListCustomer L);
 bool isEmptyOrder(ListOrder L);
 bool isEmptyEmployees(ListEmployee L);
-void updateCustomer( ListCustomer &L, string custId);
+void createOrder( ListOrder &L, adrCustomer C, adrEmployee E);
 void updateOrder( ListOrder &L, string ordId);
-
+void deleteOrder();
+void createCustomer( ListCustomer &L, adrCustomer &P);
+void updateCustomer( ListCustomer &L, string custId);
+void deleteCustomer( ListCustomer &L, string custId);
+void addVehicle( ListCustomer &L, adrCustomer &P);
+void deleteVehicle( ListCustomer &L, string custId);
+void editVehicle( ListCustomer &L, string custId);
 // void addpackage( ListOrder &L, adrOrder P);
 void searchHistoryOrderById( ListOrder L, string ordId);
 void searchPlateNumber( ListCustomer L, string noPlate);
 adrOrder getTopOrder( ListOrder L);
 int countOrder( ListOrder L);
-void createOrder( ListOrder &L, adrCustomer C, adrEmployee E);
-void addVehicle( ListCustomer &L, adrCustomer &P);
 void createOrder( ListOrder &L, adrOrder &P, adrCustomer C, adrEmployee E);
-void deleteOrder(); 
 bool statusOrder( ListOrder L, string ordId);
 void showRecipt( ListOrder L, string ordId);
 
