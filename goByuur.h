@@ -52,7 +52,7 @@ struct elmEmployee
 
 struct elmCustomer
 {
-    customers info;
+    customer info;
     adrCustomer next;
     adrCustomer prev;
     adrEmployee ordered;
@@ -84,18 +84,25 @@ struct ListEmployee {
     adrEmployee last;
 };
 
-void createListCustomers();
-bool isEmptyCustomers();
-bool isEmptyOrder();
-void addpackage();
-adrOrder getTopOrder();
-int countOrder();
-void createOrder();
-void createVehicle();
-void createOrder();
+void createListCustomers(ListCustomer &L);
+void createListOrders(ListOrder &L); //
+void createListEmployees(ListEmployee &L); //
+bool isEmptyCustomers(ListCustomer L);
+bool isEmptyOrder(ListOrder L);
+bool isEmptyEmployees(ListEmployee L);
+void updateCustomer( ListCustomer &L, string custId);
+// void addpackage( ListOrder &L, adrOrder P);
+void searchHistoryOrderById( ListOrder L, string ordId);
+void searchPlateNumber( ListCustomer L, string noPlate);
+adrOrder getTopOrder( ListOrder L);
+int countOrder( ListOrder L);
+void createOrder( ListOrder &L, adrCustomer C, adrEmployee E);
+void addVehicle( ListCustomer &L, adrCustomer &P);
+void updateOrder( ListOrder &L, string ordId);
+void createOrder( ListOrder &L, adrOrder &P, adrCustomer C, adrEmployee E);
 void deleteOrder(); 
-bool statusOrder();
-void showRecipt();
+bool statusOrder( ListOrder L, string ordId);
+void showRecipt( ListOrder L, string ordId);
 
 
 #endif
