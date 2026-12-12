@@ -91,6 +91,8 @@ bool isEmptyCustomers(ListCustomer L);
 bool isEmptyOrder(ListOrder L);
 bool isEmptyEmployees(ListEmployee L);
 void updateCustomer( ListCustomer &L, string custId);
+void updateOrder( ListOrder &L, string ordId);
+
 // void addpackage( ListOrder &L, adrOrder P);
 void searchHistoryOrderById( ListOrder L, string ordId);
 void searchPlateNumber( ListCustomer L, string noPlate);
@@ -98,7 +100,6 @@ adrOrder getTopOrder( ListOrder L);
 int countOrder( ListOrder L);
 void createOrder( ListOrder &L, adrCustomer C, adrEmployee E);
 void addVehicle( ListCustomer &L, adrCustomer &P);
-void updateOrder( ListOrder &L, string ordId);
 void createOrder( ListOrder &L, adrOrder &P, adrCustomer C, adrEmployee E);
 void deleteOrder(); 
 bool statusOrder( ListOrder L, string ordId);
