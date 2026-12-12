@@ -84,29 +84,40 @@ struct ListEmployee {
     adrEmployee last;
 };
 
+//inisialisasi
 void createListCustomers(ListCustomer &L);
 void createListOrders(ListOrder &L); //
-void createListEmployees(ListEmployee &L); //
+void createListEmployees(ListEmployee &L);
+ 
+//cek kosong
 bool isEmptyCustomers(ListCustomer L);
 bool isEmptyOrder(ListOrder L);
 bool isEmptyEmployees(ListEmployee L);
-void createOrder( ListOrder &L, adrCustomer C, adrEmployee E);
+
+//Order
 void updateOrder( ListOrder &L, string ordId);
 void deleteOrder();
-void createCustomer( ListCustomer &L, adrCustomer &P);
-void updateCustomer( ListCustomer &L, string custId);
-void deleteCustomer( ListCustomer &L, string custId);
-void addVehicle( ListCustomer &L, adrCustomer &P);
-void deleteVehicle( ListCustomer &L, string custId);
-void editVehicle( ListCustomer &L, string custId);
-// void addpackage( ListOrder &L, adrOrder P);
-void searchHistoryOrderById( ListOrder L, string ordId);
-void searchPlateNumber( ListCustomer L, string noPlate);
-adrOrder getTopOrder( ListOrder L);
 int countOrder( ListOrder L);
 void createOrder( ListOrder &L, adrOrder &P, adrCustomer C, adrEmployee E);
 bool statusOrder( ListOrder L, string ordId);
+
+//Customer
+void createCustomer( ListCustomer &L, adrCustomer &P);
+void updateCustomer( ListCustomer &L, string custId);
+void deleteCustomer( ListCustomer &L, string custId);
+
+//fitur untuk customer
 void showRecipt( ListOrder L, string ordId);
 
+//Vehicle
+void addVehicle( ListCustomer &L, adrCustomer &P);
+void deleteVehicle( ListCustomer &L, string custId);
+void editVehicle( ListCustomer &L, string custId);
 
+//search atau find
+void searchHistoryOrderById( ListOrder L, string ordId);
+void searchPlateNumber( ListCustomer L, string noPlate);
+
+//fitur
+adrOrder getTopOrder( ListOrder L);
 #endif
