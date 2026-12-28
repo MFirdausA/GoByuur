@@ -95,10 +95,10 @@ bool isEmptyOrder(ListOrder L);
 bool isEmptyEmployees(ListEmployee L);
 
 //Order
+void createOrder( ListOrder &L, adrOrder &P, adrCustomer C, adrEmployee E);
 void updateOrder( ListOrder &L, string ordId);
 void deleteOrder();
 int countOrder( ListOrder L);
-void createOrder( ListOrder &L, adrOrder &P, adrCustomer C, adrEmployee E);
 bool statusOrder( ListOrder L, string ordId);
 
 //Customer

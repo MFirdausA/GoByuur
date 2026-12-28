@@ -3,6 +3,7 @@
 
 using namespace std;
 
+//inisialisasi
 void createListCustomers(ListCustomer &L){
     L.first = NULL;
     L.last = NULL;
@@ -18,6 +19,7 @@ void createListEmployees(ListEmployee &L){
     L.last = NULL;
 };
 
+//cek kosong
 bool isEmptyCustomers(ListCustomer L){
     return L.first == NULL && L.last == NULL;
 };
@@ -30,26 +32,61 @@ bool isEmptyEmployees(ListEmployee L){
     return L.first == NULL && L.last == NULL;
 };
 
-// void addpackage( ListOrder &L, adrOrder P)
-// {
-//     if (isEmptyOrder(L)) {
-//         L.first = P;
-//         L.last = P;
-//     } else {
-//         P->prev = L.last;
-//         L.last->next = P;
-//         L.last = P;
-//     }
-// };
-void searchHistoryOrderById( ListOrder L, string ordId){
-
-};
-void searchPlateNumber( ListCustomer L, string noPlate);
-adrOrder getTopOrder( ListOrder L){
+//Order
+void createOrder( ListOrder &L, adrCustomer C, adrEmployee E){
     adrOrder P;
-    int tOrder, tSpent;
-    
+    P = new elmOrder;
+    P->info.ordId = "";
+    P->info.status = false;
+    P->info.date = "";
+    P->info.price = 0;
+    P->info.package = "";
+    P->info.location = "";
+    P->cust = nullptr;
+    P->emp = nullptr;
 };
+void updateOrder( ListOrder &L, string ordId){
+    adrOrder p;
+    p= L.first;
+    while (p != nullptr) {
+        if (p->info.ordId == ordId) {
+            cout << "Enter new status (0 for pending, 1 for completed): ";
+            cin >> p->info.status;
+            cout << "Enter new date: ";
+            cin >> p->info.date;
+            cout << "Enter new price: ";
+            cin >> p->info.price;
+            cout << "Enter new package: ";
+            cin >> p->info.package;
+            cout << "Enter new location: ";
+            cin >> p->info.location;
+            return;
+        }
+        p = p->next;
+    }
+}
+void deleteOrder( ListOrder &L, string ordId){
+    adrOrder p;
+    p = L.first;
+    while (p != nullptr) {
+        if (p->info.ordId == ordId) {
+            if (p->prev != nullptr) {
+                p->prev->next = p->next;
+            } else {
+                L.first = p->next;
+            }
+            if (p->next != nullptr) {
+                p->next->prev = p->prev;
+            } else {
+                L.last = p->prev;
+            }
+            delete p;
+            return;
+        }
+        p = p->next;
+    }
+};
+
 int countOrder( adrCustomer P){
     adrOrder O;
     int i = 0;
@@ -62,27 +99,7 @@ int countOrder( adrCustomer P){
     }
     return i;
 };
-void createOrder( ListOrder &L, adrCustomer C, adrEmployee E){
-    adrOrder P;
-    P = new elmOrder;
-    P->cust = C;
-    P->emp = E;
-    P->next = nullptr;
-    P->prev = nullptr;
-    // addpackage(L, P);
-};
-void addVehicle( ListCustomer &L, adrCustomer &P)
-{
-    if (isEmptyCustomers(L)) {
-        L.first = P;
-        L.last = P;
-    } else {
-        P->prev = L.last;
-        L.last->next = P;
-        L.last = P;
-    }
-};
-void deleteOrder(); 
+
 bool statusOrder( ListOrder L, string ordId){
     adrOrder P = L.first;
     while (P != nullptr) {
@@ -93,20 +110,98 @@ bool statusOrder( ListOrder L, string ordId){
     }
     return false;
 };
-void showRecipt( ListOrder L, string ordId){
-    adrOrder P = L.first;
+
+
+//Customer
+void createCustomer( ListCustomer &L, adrCustomer &P){
+    if (isEmptyCustomers(L)) {
+        L.first = P;
+        L.last = P;
+    } else {
+        P->prev = L.last;
+        L.last->next = P;
+        L.last = P;
+    }
+};
+void updateCustomer( ListCustomer &L, string custId){
+    adrCustomer P;
+    P = L.first;
     while (P != nullptr) {
-        if (P->info.ordId == ordId) {
-            cout << "Order ID: " << P->info.ordId << endl;
-            cout << "Status: " << (P->info.status ? "Completed" : "Pending") << endl;
-            cout << "Date: " << P->info.date << endl;
-            cout << "Price: " << P->info.price << endl;
-            cout << "Package: " << P->info.package << endl;
-            cout << "Location: " << P->info.location << endl;
-            cout << "Customer: " << P->cust->info.name << endl;
-            cout << "Employee: " << P->emp->info.name << endl;
+        if (P->info.custId == custId) {
+            cout << "Enter new name: ";
+            cin >> P->info.name;
+            cout << "Enter new vehicle: ";
+            cin >> P->info.vehicle;
+            cout << "Enter new plate number: ";
+            cin >> P->info.noPlate;
+            return;
         }
         P = P->next;
     }
-    cout << "Order ID not found." << endl;
+};
+void deleteCustomer( ListCustomer &L, string custId){
+    adrCustomer P;
+    P = L.first;
+    while (P != nullptr) {
+        if (P->info.custId == custId) {
+            if (P->prev != nullptr) {
+                P->prev->next = P->next;
+            } else {
+                L.first = P->next;
+            }
+            if (P->next != nullptr) {
+                P->next->prev = P->prev;
+            } else {
+                L.last = P->prev;
+            }
+            delete P;
+            return;
+        }
+        P = P->next;
+    }
+};
+
+//Vehicle
+void addVehicle( ListCustomer &L, adrCustomer &P)
+/*
+    manambahkan kendaraan baru berdasarkan id cusomter ke dalam list , data kendaraanya yaitu nama kendaraan dan nomor plat kendaraan, kapasitas mesin
+*/
+{
+    if (isEmptyCustomers(L)) {
+        L.first = P;
+        L.last = P;
+    } else {
+        P->prev = L.last;
+        L.last->next = P;
+        L.last = P;
+    }
+};
+void deleteVehicle( ListCustomer &L, string custId){
+
+};
+void editVehicle( ListCustomer &L, string custId){
+
+};
+
+//search dengan bst
+void searchHistoryOrderById( ListOrder L, string ordId){
+    adrOrder P;
+};
+void searchPlateNumber( ListCustomer L, string noPlate){
+
+};
+
+// menampilkan / print
+void showRecipt( ListOrder L, string ordId){
+    adrOrder P;
+    adrCustomer C;
+    adrEmployee E;
+
+    
+};
+
+//print rank top order
+adrOrder getTopOrder( ListOrder L){
+    adrOrder P;
+    
 };
